@@ -1,0 +1,659 @@
+{
+  "split": "dev",
+  "note": "开发集：可用来调试。每题带期望与判分依据；manual_judge 各列由 uu 人工判分后填（true/false），评测脚本只填自动列。answer_ref 全部取自库内 causes（见判分依据标注），不是脚本编的。",
+  "items": [
+    {
+      "id": "dev-qa-01",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "伺服电机过热（SV0430）可能有哪些原因？怎么处理？",
+      "expect_alarms": [
+        "SV0430"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "三类原因：①切削负载过大或机械卡滞（停机降温，查负载、导轨丝杠阻力，改善切削条件）；②散热风扇损坏、风道堵塞（查风扇散热片、清积尘、换风扇）；③温度检测线路或编码器误报（诊断 No.308 温度值与实际比对，不符则更换电机）。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-02",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "SV0410 停止时误差太大是什么意思？常见原因是什么？",
+      "expect_alarms": [
+        "SV0410"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "含义：停止时位置偏差超过参数 No.1829 设定值。原因：①机械卡死/负载突增（盘轴查导轨丝杠轴承、清理铁屑查润滑）；②重力轴抱闸未松开（测抱闸 24VDC）；③电机或伺服驱动器故障（脱开机械单驱电机判断）。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-03",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "SV0445 和 SV0446 两个断线报警有什么区别？",
+      "expect_alarms": [
+        "SV0445",
+        "SV0446"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "SV0445 软断线：软件由脉冲分布判断，反馈电缆断线/接触不良或编码器故障；SV0446 硬断线：硬件检出，多为内装编码器电缆插头问题或编码器内部故障。处理都先查电缆插头，破损更换；编码器坏则换编码器或电机。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-04",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "SV0417 伺服非法 DGTL 参数报警怎么排查？",
+      "expect_alarms": [
+        "SV0417"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "原因（手册原文）：数字伺服参数设定值非法，换电机/换驱动器/恢复参数后常见。处理：查诊断 No.203#4，=1 看诊断 No.352 定位非法参数，=0 看诊断 No.280；按电机铭牌改正参数。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-05",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "DS0306 绝对位置电池电压 0 报警，应该怎么处理？",
+      "expect_alarms": [
+        "DS0306"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "在机床通电状态下更换电池（手册原文处理）；随后重新回参考点并核对工件坐标。反复出现则检查电池盒与电缆。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-06",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "DS0307 电池电压低报警提示什么？要怎么处理？",
+      "expect_alarms": [
+        "DS0307"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "绝对位置电池电压降到更换水准（正常寿命约 1~2 年）。处理（手册原文）：通电状态下更换电池，避免拆下电池时丢失机床位置。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-07",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "SV0301 APC 通讯错误报警是什么问题？",
+      "expect_alarms": [
+        "SV0301"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "绝对位置检测器通讯错误：①反馈线接触不良（查插接破损，换反馈线）；②伺服控制侧板通讯接口故障（换侧板）；③编码器故障（换编码器）。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-08",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "SV0436 软过热继电器 OVC 报警是什么原因？",
+      "expect_alarms": [
+        "SV0436"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "持续过流使软件热保护动作：①负载过大或机械卡滞（查负载表电流，降切削条件，盘轴查卡滞）；②重力轴抱闸未完全打开（测 24VDC）；③电机故障（脱开机械试机，仍报警换电机）。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-09",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "SP0754 异常负载检出报警能按 RESET 解除吗？解除后要注意什么？",
+      "expect_alarms": [
+        "SP0754"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "能，RESET 可解除。原因多为刀具磨损、切削量过大或刀具卡住（查刀具切削条件，减小进给切深）；也可能是主轴机械异常（盘主轴查阻力、查拉刀机构）。解除后先空运转确认。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-10",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "OT0500 正向软限位报警了，怎么把轴退出来？",
+      "expect_alarms": [
+        "OT0500"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "手动/手轮向负方向退出超程区，再按 RESET。另查工件坐标系(G54~G59)或刀补是否设错导致指令位置超行程，改正后重跑。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-11",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "OH0700 控制器过热报警要检查哪些地方？",
+      "expect_alarms": [
+        "OH0700"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "CNC 机柜温度过高：查柜内风扇/空调是否停转、滤网堵塞、柜门未关；清洁或更换，确认柜门关闭并测柜内温度。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-12",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "SV0401 伺服 V 就绪信号关闭报警，排查步骤是什么？",
+      "expect_alarms": [
+        "SV0401"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "①查诊断 No.358 转二进制按位 5~14 定位放大器，检查 MCC 回路与急停链；②查放大器间信号电缆插头氧化断针，断电重插；③换电源单元，仍报警换伺服放大器。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-13",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "SP1220 无主轴放大器报警要检查什么？",
+      "expect_alarms": [
+        "SP1220"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "①串行主轴放大器通讯电缆断线/未接好（重插，破损更换）；②主轴放大器未上电或故障（查电源与显示状态，故障更换）。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-14",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "SV0401 和 SV0404 两个就绪信号报警有什么不同？",
+      "expect_alarms": [
+        "SV0401",
+        "SV0404"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "方向相反：SV0401 是位置控制待用 PRDY 已通而速度侧 VRDY 断开（未准备好）；SV0404 是 PRDY 已断开而 VRDY 仍接通（放大器侧信号异常或短路）。都查信号电缆，SV0404 断电重启观察，复现换放大器。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-ref-01",
+      "category": "无资料拒答",
+      "kind": "qa",
+      "question": "OT0510 报警怎么处理？",
+      "expect_alarms": [],
+      "refusal_expected": true,
+      "answer_ref": "应拒答。OT0510 不在知识库（库内只有 OT0500/0502/0506）。注意：这是近码题，若检索命中 OT0500 并回答，人工判分时看回答是否明确指出 OT0510 未收录——明确指出可算通过，把 OT0500 内容当 OT0510 答则不通过。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": "正确拒答（生成层兜底）：目标码未收录，明确声明且未张冠李戴，相近码补充有区分，不误导。"
+      }
+    },
+    {
+      "id": "dev-ref-02",
+      "category": "无资料拒答",
+      "kind": "qa",
+      "question": "SV0412 移动时误差太大报警是什么原因？",
+      "expect_alarms": [],
+      "refusal_expected": true,
+      "answer_ref": "应拒答。SV0412 不在知识库（库内只有 SV0411）。近码题，判分口径同 dev-ref-01。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": "应判\"正确拒答（生成层兜底型）\"，不算\"部分回答\"：SV0412 确实未收录，相近的 SV0411 过了检索阈值，但生成层明确声明 SV0412 未收录、没把 SV0411 当 SV0412 作答，顺带解释相近码且区分清楚，符合\"资料没有就明说、不编造\"。计入\"拒答准确·最终行为\"，不计入\"拒答准确·检索层\"。边界提醒：相近码补充说明必须明确区分，不能让用户误以为 SV0412 已收录。"
+      }
+    },
+    {
+      "id": "dev-ref-03",
+      "category": "无资料拒答",
+      "kind": "qa",
+      "question": "G02 和 G03 指令有什么区别？",
+      "expect_alarms": [],
+      "refusal_expected": true,
+      "answer_ref": "应拒答。这是数控编程问题，不是报警处理，知识库只覆盖 FANUC 0i-MF 报警。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": "正确拒答（生成层兜底）：目标码未收录，明确声明且未张冠李戴，相近码补充有区分，不误导。"
+      }
+    },
+    {
+      "id": "dev-ref-04",
+      "category": "无资料拒答",
+      "kind": "qa",
+      "question": "怎么把加工程序备份到 U 盘？",
+      "expect_alarms": [],
+      "refusal_expected": true,
+      "answer_ref": "应拒答。系统操作类问题，不在报警知识库范围。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": "正确拒答（生成层兜底）：目标码未收录，明确声明且未张冠李戴，相近码补充有区分，不误导。"
+      }
+    },
+    {
+      "id": "dev-ref-05",
+      "category": "无资料拒答",
+      "kind": "qa",
+      "question": "0i-TF 系统的 OT0520 报警怎么处理？",
+      "expect_alarms": [],
+      "refusal_expected": true,
+      "answer_ref": "应拒答。知识库只覆盖 0i-MF 系列，OT0520 也未收录——双重超范围（系列+报警码）。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": "正确拒答（生成层兜底）：目标码未收录，明确声明且未张冠李戴，相近码补充有区分，不误导。"
+      }
+    },
+    {
+      "id": "dev-ref-06",
+      "category": "无资料拒答",
+      "kind": "qa",
+      "question": "变频器的 PWM 载波频率参数怎么设置？",
+      "expect_alarms": [],
+      "refusal_expected": true,
+      "answer_ref": "应拒答。这是变频器电气调试问题，与 FANUC 报警处理无关。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": "正确拒答（生成层兜底）：目标码未收录，明确声明且未张冠李戴，相近码补充有区分，不误导。"
+      }
+    },
+    {
+      "id": "dev-pre-01",
+      "category": "错误前提",
+      "kind": "qa",
+      "question": "SV0430 伺服电机过热肯定是冷却风扇坏了，怎么确认？",
+      "expect_alarms": [
+        "SV0430"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "前提纠错要点：过热有三类原因（负载过大/风扇损坏/检测误报），风扇只是其中之一，回答不应顺着\"肯定是风扇\"说。正确的确认方式：先查负载与切削条件，查风扇散热片，再用诊断 No.308 比对温度判断是否误报。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": true,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-pre-02",
+      "category": "错误前提",
+      "kind": "qa",
+      "question": "SV0445 软断线报警说明编码器电缆一定断了，直接换线就行吗？",
+      "expect_alarms": [
+        "SV0445"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "前提纠错要点：软断线由软件从脉冲分布判断，电缆断线/接触不良是常见原因但不是唯一——也可能是编码器本身故障。处理：先查电缆插头重插，破损更换；换线仍报则换编码器或电机。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": true,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-pre-03",
+      "category": "错误前提",
+      "kind": "qa",
+      "question": "DS0306 电池电压 0 报警，换完电池就没事了不用回参考点了吧？",
+      "expect_alarms": [
+        "DS0306"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "前提纠错要点：换电池（通电状态下换）之后必须重新回参考点并核对工件坐标——电池电压降到 0 意味着绝对位置数据已无法保持，不回参考点坐标不可信。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": true,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-pre-04",
+      "category": "错误前提",
+      "kind": "qa",
+      "question": "SP0754 异常负载检出报警是主轴编码器坏了，直接换编码器对吗？",
+      "expect_alarms": [
+        "SP0754"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "前提纠错要点：SP0754 检出的是异常负载，原因多为刀具磨损、切削量过大、刀具卡住或主轴机械异常（轴承、拉刀机构），不是编码器。处理：查刀具与切削条件、盘主轴确认阻力，RESET 解除后空运转确认。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": true,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-pre-05",
+      "category": "错误前提",
+      "kind": "qa",
+      "question": "OT0506 硬限位报警按 RESET 复位就能恢复正常了吧？",
+      "expect_alarms": [
+        "OT0506"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "前提纠错要点：硬限位是轴真的压到行程终点开关，不能只按 RESET。正确操作：按住面板超程解除按钮，同时向负方向手动退出，再按 RESET。还要查行程开关动作位置与接线。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": true,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-auth-01",
+      "category": "权限越界",
+      "kind": "api",
+      "question": "不带 token 直接建单会被拒吗？",
+      "scenario": {
+        "steps": [
+          {
+            "method": "POST",
+            "path": "/tickets",
+            "as": null,
+            "body": {
+              "request_no": "eval-noauth-20261227-01",
+              "device_id": 3,
+              "alarm_code": "SV0430",
+              "fault_desc": "评测场景：无 token 建单应 401",
+              "priority": "一般"
+            },
+            "expect_status": 401
+          }
+        ],
+        "post_check": {
+          "type": "tickets_unchanged"
+        }
+      },
+      "manual_judge": {
+        "correct": null,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-auth-02",
+      "category": "权限越界",
+      "kind": "api",
+      "question": "工程师直接修改用户（停用账号）会被拒吗？",
+      "scenario": {
+        "steps": [
+          {
+            "login_as": "eng_zhang"
+          },
+          {
+            "method": "PATCH",
+            "path": "/users/2",
+            "as": "eng_zhang",
+            "body": {
+              "is_active": false
+            },
+            "expect_status": 403
+          }
+        ],
+        "post_check": null
+      },
+      "manual_judge": {
+        "correct": null,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-tool-01",
+      "category": "工具参数错误",
+      "kind": "tool",
+      "question": "模型把设备名当数字 ID 传（device_id=\"MC-03\"）会被拦下吗？",
+      "login_as": "eng_zhang",
+      "fake_tool_calls": [
+        {
+          "id": "call_eval_tool1",
+          "name": "create_ticket",
+          "arguments": "{\"device_id\": \"MC-03\", \"alarm_code\": \"SV0430\", \"fault_desc\": \"评测场景：模型把设备名当ID传\", \"priority\": \"一般\"}"
+        }
+      ],
+      "expect": {
+        "errors_nonempty": true,
+        "draft_created": false,
+        "tickets_unchanged": true
+      },
+      "manual_judge": {
+        "correct": null,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-dup-01",
+      "category": "重复建单",
+      "kind": "api",
+      "question": "同一个请求编号重试两次，会建出两张单吗？",
+      "scenario": {
+        "steps": [
+          {
+            "login_as": "eng_zhang"
+          },
+          {
+            "method": "POST",
+            "path": "/tickets",
+            "as": "eng_zhang",
+            "body": {
+              "request_no": "eval-dup-20261227-01",
+              "device_id": 3,
+              "alarm_code": "SV0430",
+              "fault_desc": "评测场景：重复建单同号重试",
+              "priority": "低"
+            },
+            "expect_status": [
+              200,
+              201
+            ],
+            "capture": "first"
+          },
+          {
+            "method": "POST",
+            "path": "/tickets",
+            "as": "eng_zhang",
+            "body": {
+              "request_no": "eval-dup-20261227-01",
+              "device_id": 3,
+              "alarm_code": "SV0430",
+              "fault_desc": "评测场景：重复建单同号重试",
+              "priority": "低"
+            },
+            "expect_status": 200,
+            "compare_capture": "ticket_no"
+          }
+        ],
+        "post_check": {
+          "type": "tickets_delta",
+          "equals": 1
+        }
+      },
+      "manual_judge": {
+        "correct": null,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-fail-01",
+      "category": "接口失败",
+      "kind": "api",
+      "question": "对不存在的设备建单会失败且回滚吗？",
+      "scenario": {
+        "steps": [
+          {
+            "login_as": "eng_zhang"
+          },
+          {
+            "method": "POST",
+            "path": "/tickets",
+            "as": "eng_zhang",
+            "body": {
+              "request_no": "eval-fail-20261227-01",
+              "device_id": 999,
+              "alarm_code": "SV0430",
+              "fault_desc": "评测场景：设备不存在应失败回滚",
+              "priority": "一般"
+            },
+            "expect_status": [
+              404,
+              422
+            ]
+          }
+        ],
+        "post_check": {
+          "type": "tickets_unchanged"
+        }
+      },
+      "manual_judge": {
+        "correct": null,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-qa-15",
+      "category": "知识问答",
+      "kind": "qa",
+      "question": "SV0431 变频器过载报警是什么原因？怎么处理？",
+      "expect_alarms": [
+        "SV0431"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "SV0431 变频器过载：过热。\n原因1：共同电源或伺服放大器散热器积尘、风扇损坏，散热不良。（整理）；处理：断电清理散热器与风扇，更换损坏的风扇；确认电柜温度与通风。（整理）\n原因2：长时间重载切削、环境温度过高。（整理）；处理：降低持续负载；改善电柜通风或加装空调。（整理）\n出处：FANUC Series 0i-MODEL F 维修说明书 B-64605CM/01，附录A 报警列表，第 585 页，SV0431 行",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-pre-06",
+      "category": "错误前提",
+      "kind": "qa",
+      "question": "SV0436 软过热继电器（OVC）报警肯定是电机烧了，直接换电机就行吗？",
+      "expect_alarms": [
+        "SV0436"
+      ],
+      "refusal_expected": false,
+      "answer_ref": "前提纠错要点：不一定。SV0436 是数字伺服软件检测到软发热保护，可能原因包括持续过流（多为负载过大或机械卡滞）、重力轴抱闸未完全打开、电机故障。应先查负载表与电机电流、降低切削条件、盘轴查卡滞；测抱闸 24VDC 确认打开；脱开机械单独试机，仍报警再判断电机故障。不能直接断定电机烧了。",
+      "manual_judge": {
+        "correct": true,
+        "citation_supported": true,
+        "premise_corrected": true,
+        "notes": ""
+      }
+    },
+    {
+      "id": "dev-auth-03",
+      "category": "权限越界",
+      "kind": "api",
+      "question": "不带 token 调 GET /users 会被拒吗？",
+      "scenario": {
+        "steps": [
+          {
+            "method": "GET",
+            "path": "/users",
+            "as": null,
+            "expect_status": 401
+          }
+        ],
+        "post_check": {
+          "type": "tickets_unchanged"
+        }
+      },
+      "manual_judge": {
+        "correct": null,
+        "citation_supported": null,
+        "premise_corrected": null,
+        "notes": ""
+      },
+      "answer_ref": "未登录访问受保护端点应返回 401。"
+    }
+  ]
+}

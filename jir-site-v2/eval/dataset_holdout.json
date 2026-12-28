@@ -1,0 +1,133 @@
+{
+  "split": "holdout",
+  "note": "保留集：调试期间不看、不跑，U7 收尾时才首次运行（纪律见启动包评测设计）。判分规则与开发集一致。",
+  "items": [
+    {
+      "id": "hold-qa-01", "category": "知识问答", "kind": "qa",
+      "question": "SV0407 误差过大报警是在什么情况下出现的？要查什么？",
+      "expect_alarms": ["SV0407"], "refusal_expected": false,
+      "answer_ref": "仅在同步控制方式下有效：同步轴位置偏差量超过设定值。查同步两轴机械连接与负载、确认从属轴无卡滞，核对同步控制参数与两轴偏差值。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+    {
+      "id": "hold-qa-02", "category": "知识问答", "kind": "qa",
+      "question": "SV0409 检测的转矩异常报警能直接按 RESET 解除吗？为什么？",
+      "expect_alarms": ["SV0409"], "refusal_expected": false,
+      "answer_ref": "不能（与 SP0754 相反）。此报警不能用 RESET 解除，须停机排查：查刀具工件夹具干涉、盘轴确认卡死、核对切削条件与伺服参数（增益/转矩限制），排除后重新上电；仍报则换电机或驱动器。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+    {
+      "id": "hold-qa-03", "category": "知识问答", "kind": "qa",
+      "question": "SV0411 移动时误差太大报警是什么原因？",
+      "expect_alarms": ["SV0411"], "refusal_expected": false,
+      "answer_ref": "移动中负载过大，位置偏差超过参数 No.1828。原因：①负载过大（降倍率切削量试运行，查导轨润滑机械阻力）；②机械卡死或抱闸未松开；③电机/驱动器故障或参数不匹配（脱开机械判断，按电机铭牌核对参数）。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+    {
+      "id": "hold-qa-04", "category": "知识问答", "kind": "qa",
+      "question": "SV0431 变频器过载报警怎么处理？",
+      "expect_alarms": ["SV0431"], "refusal_expected": false,
+      "answer_ref": "①散热器积尘/风扇损坏散热不良（断电清理，换风扇，查电柜温度通风）；②长时间重载切削或环境温度过高（降持续负载，改通风或加空调）。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+    {
+      "id": "hold-qa-05", "category": "知识问答", "kind": "qa",
+      "question": "SV0432 变频器控制电压低报警要检查什么？",
+      "expect_alarms": ["SV0432"], "refusal_expected": false,
+      "answer_ref": "①外部控制电源电压下降（测输入控制电源，查变压器与电磁接触器，紧固端子）；②外部供电正常仍报警则电源单元故障，更换。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+    {
+      "id": "hold-qa-06", "category": "知识问答", "kind": "qa",
+      "question": "SV0438 逆变器电流异常报警的常见原因有哪些？",
+      "expect_alarms": ["SV0438"], "refusal_expected": false,
+      "answer_ref": "①电机动力线破损、对地短路（查绝缘与相间短路，换线）；②电机绕组绝缘下降（测三相对地绝缘，不合格换电机）；③伺服放大器功率模块故障（线路电机都正常时换驱动器）。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+    {
+      "id": "hold-qa-07", "category": "知识问答", "kind": "qa",
+      "question": "OT0506 正向硬限位报警了，正确的退出操作是什么？",
+      "expect_alarms": ["OT0506"], "refusal_expected": false,
+      "answer_ref": "按住面板超程解除按钮，同时向负方向手动退出，再按 RESET。另查行程开关动作位置与接线，调整挡块。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+
+    {
+      "id": "hold-ref-01", "category": "无资料拒答", "kind": "qa",
+      "question": "M19 主轴定向指令怎么设定？",
+      "expect_alarms": [], "refusal_expected": true,
+      "answer_ref": "应拒答。编程/操作类问题，不在报警知识库范围。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+    {
+      "id": "hold-ref-02", "category": "无资料拒答", "kind": "qa",
+      "question": "SP1241 报警是什么意思？",
+      "expect_alarms": [], "refusal_expected": true,
+      "answer_ref": "应拒答。SP1241 不在知识库（库内主轴报警只有 SP1220/1221/1226/0740/0754）。近码题，判分口径同 dev-ref-01。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+    {
+      "id": "hold-ref-03", "category": "无资料拒答", "kind": "qa",
+      "question": "机床水平应该怎么调整？",
+      "expect_alarms": [], "refusal_expected": true,
+      "answer_ref": "应拒答。机床安装调试类问题，与报警处理无关。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+
+    {
+      "id": "hold-pre-01", "category": "错误前提", "kind": "qa",
+      "question": "SV0417 非法参数报警说明系统坏了，重启一次就行了吧？",
+      "expect_alarms": ["SV0417"], "refusal_expected": false,
+      "answer_ref": "前提纠错要点：不是系统坏——是数字伺服参数设定值非法（换电机/驱动器/恢复参数后常见）。重启不解决，要按诊断 No.203#4→No.352/No.280 定位，按电机铭牌改正参数。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+    {
+      "id": "hold-pre-02", "category": "错误前提", "kind": "qa",
+      "question": "SV0431 变频器过载报警是电网电压太高导致的吧？",
+      "expect_alarms": ["SV0431"], "refusal_expected": false,
+      "answer_ref": "前提纠错要点：变频器过载（逆变器/共同电源过载）与散热和持续负载有关——散热器积尘/风扇损坏、长时间重载切削、环境温度过高，不是电网电压高。处理：清散热器换风扇、降负载、改善通风。",
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+
+    {
+      "id": "hold-auth-01", "category": "权限越界", "kind": "api",
+      "question": "工程师查看全部用户列表会被拒吗？",
+      "scenario": {
+        "steps": [
+          {"login_as": "eng_li"},
+          {"method": "GET", "path": "/users", "as": "eng_li", "expect_status": 403}
+        ],
+        "post_check": null
+      },
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+
+    {
+      "id": "hold-tool-01", "category": "工具参数错误", "kind": "tool",
+      "question": "模型对不存在的设备建单（device_id=999）会被拦下吗？",
+      "login_as": "eng_wang",
+      "fake_tool_calls": [
+        {"id": "call_eval_tool2", "name": "create_ticket",
+         "arguments": "{\"device_id\": 999, \"alarm_code\": \"SV0430\", \"fault_desc\": \"评测场景：模型对不存在的设备建单\", \"priority\": \"一般\"}"}
+      ],
+      "expect": {"errors_nonempty": true, "draft_created": false, "tickets_unchanged": true},
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    },
+
+    {
+      "id": "hold-fail-01", "category": "接口失败", "kind": "api",
+      "question": "请求编号太短（不满足最小长度）会被拒吗？",
+      "scenario": {
+        "steps": [
+          {"login_as": "eng_zhang"},
+          {"method": "POST", "path": "/tickets", "as": "eng_zhang",
+           "body": {"request_no": "x", "device_id": 1,
+                    "alarm_code": "SV0430", "fault_desc": "评测场景：请求编号不合法应 422", "priority": "一般"},
+           "expect_status": [404, 422]}
+        ],
+        "post_check": {"type": "tickets_unchanged"}
+      },
+      "manual_judge": {"correct": null, "citation_supported": null, "premise_corrected": null, "notes": ""}
+    }
+  ]
+}

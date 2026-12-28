@@ -13,13 +13,14 @@ Jir-Site 已双线部署上线：
 
 线上可用接口：`GET /jobs`（四参过滤）、`GET /jobs/{id}`、`GET /jobs/semantic`（语义检索）、`POST /jobs/ask`（RAG 问答）。
 
-## 三个项目一览
+## 四个项目一览
 
 | 项目 | 目录 | 技术栈 | 做了什么 |
 |---|---|---|---|
 | Jir-Py 岗位数据分析 | `jir-py/` | requests / pandas / matplotlib | 30条JD采集→DeepSeek解析→SQLite→统计图表→HTML报告 |
 | Jir-DL 缺陷分类 | `jir-dl/` | PyTorch / CNN | NEU钢面缺陷6分类，U1-U10单元制学习，准确率约82% |
 | Jir-Site 岗位情报API | `jir-site/` | FastAPI / BGE / DeepSeek | 四参过滤API→语义检索→RAG问答→pytest→云端部署 |
+| Jir-Site v2 设备维修助手 | `jir-site-v2/` | FastAPI / SQLite / bge / Docker / 评测 | 报警知识库+幂等工单+Agent草稿确认，68测试+48题评测，容器一条命令 |
 
 **Jir-Site 岗位情报站后端（FastAPI + RAG）**：开发了一套全链路的岗位情报 API 服务。底层用 Pandas 和 SQLite 搭建全量数据导入管道；中间层利用 BGE 模型将岗位 JD 向量化并存入本地 NPZ 库，实现毫秒级的语义检索（打破了传统关键词死板匹配的局限）；上层接入 DeepSeek API 实现 RAG 问答。核心亮点：设计了严格的 Prompt 防幻觉机制（带编号溯源、拒答无资料问题），并实现了 A/B 控制变量测试与边界防崩溃的全套 Pytest 单元测试。
 
@@ -52,6 +53,12 @@ setx DEEPSEEK_API_KEY <你的key>
 
 注：向量库 `jd_vectors.npz` 和数据库 `情报站.db` 未随仓库提交（见 .gitignore），需先运行 `jir_site_db.py`（建库）和 `jir_site_embed.py`（向量化）生成。`jir-site线上版/` 是部署用的最小运行集，含模型本地化导出脚本与沙箱适配版代码（ONNX 推理版 API）。
 
+## Jir-Site v2 设备维修助手（2026-12）
+
+第二个后端项目，换了业务域、补齐了 v1 没有的三块：**账号鉴权、幂等工单、AI 辅助建单（草稿-确认两段式）**，并新增**评测体系**。报警知识摘录自 FANUC 0i-MF 维修说明书附录 A（逐条标注出处页码，原文/整理分列）；问答带 [编号] 引用、无资料拒答；工单用 request_no 幂等键（先查后插 + UNIQUE 双防线，算号落库同一事务）；模型只出草稿、落库唯一路径是 /agent/confirm（本人 token + 参数复验）。**68 个 pytest 全过；开发集 33 题实跑评测：检索命中 21/21、误拒答 0/21、生成层兜底拒答 6/6、场景 6/6**；实测挖出并修掉两个真 bug（Agent 端点无 key 500、entrypoint 端口被 env_file 注入改写）。`docker compose up -d` 一条命令起，权重烙进镜像离线可演示。项目 README 与方案一页纸见 `jir-site-v2/`。
+
 ## AI 参与程度（如实标注）
 
 我主要参与岗位数据采集、脚本理解与调试，以及图表和报告核对；岗位项目的主体代码由 AI agent 编写。NEU 项目基于 agent 模板完成训练，我亲自调整参数并记录结果，网络结构并非原创设计。Jir-Site 项目约70%代码由 AI 生成，AI 负责基础 CRUD 路由、Pydantic 校验模型的拼装、SQL/向量检索的底层实现；我负责整体架构设计、业务逻辑串联、Prompt 的防幻觉调优、Windows 环境（国内镜像/文件占用）的踩坑与修复，以及控制变量测试方案的设计。部署环节：托管平台的 ONNX 迁移方案由 AI 提出，我完成导出脚本、对齐验证和部署实操；云服务器部署由 AI 设计单元和给步骤，SSH/systemd/nginx/防火墙全部命令由我亲手敲入并完成排障（防暴力封禁、换 IP 绕开）。目前岗位分析只有30条样本，适合展示流程和观察趋势；NEU 项目尚未使用预训练模型或数据增强，仍存在过拟合风险，结果还有改进空间。
+
+Jir-Site v2 采用单元制协作：AI 负责各单元代码实现、验收核对与文档同步；我负责需求决策、逐单元学习重走（照敲核心模块、手绘链路图、设计并实跑改动测试、口述说人话验收），并保留了完整的过程账（各单元工时口径、验收挖出的问题、学习留档 `jir-site-v2/照敲/` 与 `jir-site-v2/docs/手绘图/`）。v2 的两个生产 bug 都是在我的改动测试/容器实测环节踩出来的，改进方向（报警码字面校验）也来自我对评测结果的判读。

@@ -1,0 +1,97 @@
+═══════════════════════════════════════════════════════════════════════════════
+ 阶段一：POST /agent/chat —— 模型选工具 → 校验 → 草稿（不碰 tickets）
+═══════════════════════════════════════════════════════════════════════════════
+
+用户消息 "给 1 号设备报一张 SV0430 紧急工单"
+  │
+  ▼ POST /agent/chat   Authorization: Bearer <token>
+┌──────────────────────────────────────────────────────────────────────┐
+│ agent_chat(body, user)                                               │
+│   messages = [system(AGENT_SYSTEM), user(message)]                   │
+└──────────────────────────────────────────────────────────────────────┘
+  │
+  ▼ 第 1 轮
+┌──────────────────────────────────────────────────────────────────────┐
+│ agent_llm(messages)  →  DeepSeek function calling                    │
+│   返回 {content, tool_calls:[{id, name:"create_ticket",              │
+│                               arguments:"{\"device_id\":1,...}"}]}   │
+└──────────────────────────────────────────────────────────────────────┘
+  │
+  ├─ tool_calls 为空 ──→ type="answer"（普通问答，流程到此结束）
+  │
+  ▼ tool_calls 非空：逐个 _run_tool(name, arguments, user)
+┌──────────────────────────────────────────────────────────────────────┐
+│ _run_tool                                                            │
+│   json.loads(arguments)                                              │
+│   ├─ 解析失败 / 不是 dict ──────────────────────┐                     │
+│   ├─ 未知工具名 ────────────────────────────────┤                     │
+│   ▼ name == "create_ticket"                    │                     │
+│   _tool_create_draft(args, user)               │                     │
+│   │                                            │                     │
+│   ▼                                            │                     │
+│ ┌────────────────────────────────────────┐     │                     │
+│ │ 【第一次校验】_validate_create_args    │     │                     │
+│ │   device_id 正整数 + 设备存在           │     │                     │
+│ │   alarm_code 匹配 [A-Z]{2}\d{4}        │     │                     │
+│ │   fault_desc 2~500 字                  │     │                     │
+│ │   priority ∈ {紧急, 一般, 低}          │     │                     │
+│ └────────────────────────────────────────┘     │                     │
+│   │                                            │                     │
+│   ├─ 不通过 → ToolArgError ────────────────────┤                     │
+│   │                                            ▼                     │
+│   ▼ 通过                               ┌──────────────────────────┐  │
+│   request_no = "AG-" + uuid4().hex[:16] │ 拦截出口①（参数不合法）  │  │
+│   （服务端发号，绑死草稿）               │ agent_chat 的 except 里  │  │
+│   INSERT agent_actions                  │   errors.append(...)     │  │
+│     (status='待确认', created_by=user_id) │   result={"error":...}   │  │
+│   返回 {"draft": {action_id, request_no, │ 作为 role="tool" 回给模型│  │
+│                   args, status, ...}}   │ 模型下一轮可解释/纠正     │  │
+│   │                                     │ 最终响应带 errors 字段    │  │
+│   ▼                                     │ 不抛 4xx/5xx，流程不中断  │  │
+│ draft 非空 → 立刻返回，不再让模型说话    └──────────────────────────┘  │
+│   （防模型说"已帮你建好"误导）                                        │
+└──────────────────────────────────────────────────────────────────────┘
+  │
+  ▼
+响应：{type: "pending_confirm", draft: {action_id, request_no, args, status: "待确认"}}
+  │
+  │  用户看到草稿，点"确认"
+  │
+═══════════════════════════════════════════════════════════════════════════════
+ 阶段二：POST /agent/confirm —— 用户确认 → 事务 → 工单（唯一写 tickets 的地方）
+═══════════════════════════════════════════════════════════════════════════════
+
+POST /agent/confirm  Body: {action_id, decision: "confirm"}
+  │
+  ▼ agent_confirm(body, user) → jir_db.run_in_transaction(_txn)  ← BEGIN IMMEDIATE
+┌──────────────────────────────────────────────────────────────────────┐
+│ _txn(conn)                                                           │
+│                                                                      │
+│   ① SELECT * FROM agent_actions WHERE action_id = ?                  │
+│      ├─ 不存在 ─────────────────────────────→ 404 ──┐                 │
+│   ② created_by != user["user_id"] ──────────→ 403 ──┤                 │
+│   ③ status != '待确认' ─────────────────────→ 409 ──┤ 拦截出口②       │
+│      │                                            │ HTTPException     │
+│      ├─ decision == "reject" → UPDATE status='已拒绝' │ 事务回滚          │
+│      │                        → 返回 {status:已拒绝}  │ 不建单不改草稿    │
+│      ▼ decision == "confirm"                      │ 4xx 返回           │
+│   json.loads(row["args_json"])                    │                   │
+│   ┌──────────────────────────────────────────┐    │                   │
+│   │ 【第二次校验】_validate_create_args(args) │    │                   │
+│   │  和第一次同一函数，防"生成到确认之间"      │    │                   │
+│   │  参数失效（设备被删、格式被改、描述超长）  │    │                   │
+│   └──────────────────────────────────────────┘    │                   │
+│      │ 不通过 → HTTPException 422 ────────────────┤                   │
+│      ▼ 通过                                        │                   │
+│   data = TicketCreateIn(request_no=草稿的"AG-xxx", **args)            │
+│   _create_ticket_txn(conn, data, user)   ← 复用 U4 建单               │
+│     ├─ ① 查 request_no → 已存在则返回原单（幂等，duplicate=true）      │
+│     ├─ ② 验设备存在                                                  │
+│     ├─ ③ 算号 INSERT tickets  (WO-2026-0101)                         │
+│     └─ ④ 写首条 ticket_events (from NULL → 待派单)                   │
+│   UPDATE agent_actions SET status='已确认', ticket_id=?               │
+│   commit                                                             │
+└──────────────────────────────────────────────────────────────────────┘
+  │
+  ▼
+响应：{action_id, status: "已确认", ticket: {ticket_no, request_no: "AG-...", ...}}

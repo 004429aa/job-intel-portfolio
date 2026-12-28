@@ -1,0 +1,15 @@
+# Jir-Site v2 运行依赖（版本与开发机实测一致，钉死保证容器内外行为相同）
+# torch 不在本文件里：镜像构建时单独从 PyTorch CPU 源装（PyPI 默认 torch 在 Linux
+# 带整套 CUDA 库，镜像会从 ~1.5GB 爆到 5GB+；本服务只用 CPU 推理）
+fastapi==0.162.0
+uvicorn==0.54.0
+pydantic==2.14.1
+openai==3.46.0
+numpy==2.5.3
+sentence-transformers==6.2.0
+transformers==5.21.0
+tokenizers==0.23.3
+scipy==1.18.1
+# 测试用（容器内不跑测试，但保持镜像与开发环境一致，改动测试可在容器里复跑）
+httpx==0.28.1
+pytest==9.2.0

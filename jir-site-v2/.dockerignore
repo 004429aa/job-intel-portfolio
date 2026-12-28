@@ -1,0 +1,20 @@
+# 学习产物与缓存不进镜像
+study/
+practice/
+照敲/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 测试与文档（镜像只放运行所需）
+test_u*.py
+pytest.ini
+*.md
+*.xml
+
+# 密钥绝不进镜像（运行时由 compose 的 env_file 注入）
+.env
+
+# 交付库单独 COPY 到 /app/seed，目录级排除会影响它，所以这里不写 *.db
+# Windows 临时文件
+~$*

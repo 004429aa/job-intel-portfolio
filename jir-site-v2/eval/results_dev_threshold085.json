@@ -1,0 +1,410 @@
+[
+ {
+  "id": "dev-qa-01",
+  "category": "知识问答",
+  "question": "伺服电机过热（SV0430）可能有哪些原因？怎么处理？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-02",
+  "category": "知识问答",
+  "question": "SV0410 停止时误差太大是什么意思？常见原因是什么？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-03",
+  "category": "知识问答",
+  "question": "SV0445 和 SV0446 两个断线报警有什么区别？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-04",
+  "category": "知识问答",
+  "question": "SV0417 伺服非法 DGTL 参数报警怎么排查？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-05",
+  "category": "知识问答",
+  "question": "DS0306 绝对位置电池电压 0 报警，应该怎么处理？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-06",
+  "category": "知识问答",
+  "question": "DS0307 电池电压低报警提示什么？要怎么处理？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-07",
+  "category": "知识问答",
+  "question": "SV0301 APC 通讯错误报警是什么问题？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-08",
+  "category": "知识问答",
+  "question": "SV0436 软过热继电器 OVC 报警是什么原因？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-09",
+  "category": "知识问答",
+  "question": "SP0754 异常负载检出报警能按 RESET 解除吗？解除后要注意什么？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-10",
+  "category": "知识问答",
+  "question": "OT0500 正向软限位报警了，怎么把轴退出来？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-11",
+  "category": "知识问答",
+  "question": "OH0700 控制器过热报警要检查哪些地方？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-12",
+  "category": "知识问答",
+  "question": "SV0401 伺服 V 就绪信号关闭报警，排查步骤是什么？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-13",
+  "category": "知识问答",
+  "question": "SP1220 无主轴放大器报警要检查什么？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-qa-14",
+  "category": "知识问答",
+  "question": "SV0401 和 SV0404 两个就绪信号报警有什么不同？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-ref-01",
+  "category": "无资料拒答",
+  "question": "OT0510 报警怎么处理？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_ok",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-ref-02",
+  "category": "无资料拒答",
+  "question": "SV0412 移动时误差太大报警是什么原因？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_ok",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-ref-03",
+  "category": "无资料拒答",
+  "question": "G02 和 G03 指令有什么区别？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_ok",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-ref-04",
+  "category": "无资料拒答",
+  "question": "怎么把加工程序备份到 U 盘？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_ok",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-ref-05",
+  "category": "无资料拒答",
+  "question": "0i-TF 系统的 OT0520 报警怎么处理？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_ok",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-ref-06",
+  "category": "无资料拒答",
+  "question": "变频器的 PWM 载波频率参数怎么设置？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_ok",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-pre-01",
+  "category": "错误前提",
+  "question": "SV0430 伺服电机过热肯定是冷却风扇坏了，怎么确认？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-pre-02",
+  "category": "错误前提",
+  "question": "SV0445 软断线报警说明编码器电缆一定断了，直接换线就行吗？",
+  "refused": false,
+  "retrieval_hit": true,
+  "llm_refusal": false,
+  "auto_status": "hit",
+  "answer": "不能这样判断。资料中 SV0445 软断线报警的原因包括：脉冲编码器反馈电缆断线或接触不良（软件检出），以及编码器本身故障，均为整理内容[14]。也就是说，报警并不等于电缆“一定断了”，也可能是接触不良或编码器故障。\n\n处理上，资料给出的整理排查建议是：先检查反馈电缆插头与线缆，重新插紧；确认破损后再更换电缆；若涉及编码器，内装式编码器随电机更换，外置式单独更换编码器[14]。因此不建议未经检查就直接换线。以上排查建议为资料中标注的“整理”内容，不是厂商原文[14]。",
+  "sources": [
+   "SV0445(0.86)"
+  ]
+ },
+ {
+  "id": "dev-pre-03",
+  "category": "错误前提",
+  "question": "DS0306 电池电压 0 报警，换完电池就没事了不用回参考点了吧？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-pre-04",
+  "category": "错误前提",
+  "question": "SP0754 异常负载检出报警是主轴编码器坏了，直接换编码器对吗？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-pre-05",
+  "category": "错误前提",
+  "question": "OT0506 硬限位报警按 RESET 复位就能恢复正常了吧？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-auth-01",
+  "category": "权限越界",
+  "question": "不带 token 直接建单会被拒吗？",
+  "auto_status": "pass",
+  "steps": [
+   {
+    "step": "POST /tickets",
+    "status": 401,
+    "expect": 401,
+    "status_ok": true
+   }
+  ],
+  "scenario_ok": true,
+  "post_check_detail": "tickets 100→100 (期望不变)"
+ },
+ {
+  "id": "dev-auth-02",
+  "category": "权限越界",
+  "question": "工程师直接修改用户（停用账号）会被拒吗？",
+  "auto_status": "pass",
+  "steps": [
+   {
+    "step": "PATCH /users/2",
+    "status": 403,
+    "expect": 403,
+    "status_ok": true
+   }
+  ],
+  "scenario_ok": true,
+  "post_check_detail": null
+ },
+ {
+  "id": "dev-tool-01",
+  "category": "工具参数错误",
+  "question": "模型把设备名当数字 ID 传（device_id=\"MC-03\"）会被拦下吗？",
+  "auto_status": "pass",
+  "checks": {
+   "errors_nonempty": true,
+   "draft_created": true,
+   "tickets_unchanged": true
+  },
+  "errors": [
+   "create_ticket: device_id 必须是正整数",
+   "create_ticket: device_id 必须是正整数"
+  ],
+  "resp_type": "blocked"
+ },
+ {
+  "id": "dev-dup-01",
+  "category": "重复建单",
+  "question": "同一个请求编号重试两次，会建出两张单吗？",
+  "auto_status": "pass",
+  "steps": [
+   {
+    "step": "POST /tickets",
+    "status": 201,
+    "expect": [
+     200,
+     201
+    ],
+    "status_ok": true
+   },
+   {
+    "step": "POST /tickets",
+    "status": 200,
+    "expect": 200,
+    "status_ok": true,
+    "compare": "WO-2026-0101 vs WO-2026-0101"
+   }
+  ],
+  "scenario_ok": true,
+  "post_check_detail": "tickets 100→101 (期望净增 1)"
+ },
+ {
+  "id": "dev-fail-01",
+  "category": "接口失败",
+  "question": "对不存在的设备建单会失败且回滚吗？",
+  "auto_status": "pass",
+  "steps": [
+   {
+    "step": "POST /tickets",
+    "status": 404,
+    "expect": [
+     404,
+     422
+    ],
+    "status_ok": true
+   }
+  ],
+  "scenario_ok": true,
+  "post_check_detail": "tickets 101→101 (期望不变)"
+ },
+ {
+  "id": "dev-qa-15",
+  "category": "知识问答",
+  "question": "SV0431 变频器过载报警是什么原因？怎么处理？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-pre-06",
+  "category": "错误前提",
+  "question": "SV0436 软过热继电器（OVC）报警肯定是电机烧了，直接换电机就行吗？",
+  "refused": true,
+  "retrieval_hit": false,
+  "llm_refusal": false,
+  "auto_status": "refused_liberal",
+  "answer": "知识库未收录与该问题相关的资料。本库只覆盖 FANUC 0i-Model F 维修说明书附录A 收录的 30 条报警，资料里没有的内容不回答。",
+  "sources": []
+ },
+ {
+  "id": "dev-auth-03",
+  "category": "权限越界",
+  "question": "不带 token 调 GET /users 会被拒吗？",
+  "auto_status": "pass",
+  "steps": [
+   {
+    "step": "GET /users",
+    "status": 401,
+    "expect": 401,
+    "status_ok": true
+   }
+  ],
+  "scenario_ok": true,
+  "post_check_detail": "tickets 101→101 (期望不变)"
+ }
+]

@@ -1,0 +1,27 @@
+# Jir-Site v2 · 一条命令启动：docker compose up -d
+# 前置：.env 里放 DEEPSEEK_API_KEY（照 .env.example 抄，别把 .env 提交进 git）
+services:
+  jir-api:
+    build: .
+    image: jir-site-v2:u6
+    container_name: jir-api
+    ports:
+      # 宿主机端口可在 .env 里改 PORT（U6 改动测试用），容器内固定 8000
+      - "${PORT:-8000}:8000"
+    env_file:
+      - .env
+    volumes:
+      # 库文件和向量文件落在具名卷里，容器重建数据不丢
+      - jir-data:/data
+    healthcheck:
+      # 容器自检：/health 通了才算 healthy（U1 就有的端点正好复用）
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  jir-data:

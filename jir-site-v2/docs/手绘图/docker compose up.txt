@@ -1,0 +1,109 @@
+═══════════════════════════════════════════════════════════════════════════════
+ 阶段 1：宿主机 · docker compose 解析
+═══════════════════════════════════════════════════════════════════════════════
+
+项目目录 E:\...\Jir-Site-v2\
+  ├─ docker-compose.yml
+  ├─ .env                    ← DEEPSEEK_API_KEY=sk-...
+  ├─ Dockerfile
+  ├─ requirements.txt
+  ├─ .dockerignore           ← 排除 .env / __pycache__ / .git
+  ├─ api.py auth.py jir_db.py jir_embed.py ...
+  ├─ jir_v2.db               ← 干净的 100 工单种子库
+  └─ knowledge_vectors.npz   ← 30 条知识的向量
+
+  ▼
+docker compose 读 docker-compose.yml
+  ├─ 读同目录 .env，替换 ${DEEPSEEK_API_KEY} 等变量
+  ├─ 确定 build context = 项目目录，Dockerfile = ./Dockerfile
+  ├─ 确定 ports: "8000:8000"
+  ├─ 确定 volumes: 例如 jir_data:/data（named volume）或 ./data:/data（bind）
+  ├─ 确定 environment: DEEPSEEK_API_KEY、JIR_DB_PATH、JIR_VEC_PATH 等
+  ├─ 创建 network: jir-site-v2_default
+  └─ 启动 build / start
+
+═══════════════════════════════════════════════════════════════════════════════
+ 阶段 2：Build · Dockerfile 分层（命中缓存就跳过）
+═══════════════════════════════════════════════════════════════════════════════
+
+  ┌─ FROM python:3.12-slim                                [缓存]
+  ├─ ENV PYTHONUNBUFFERED / HF_HOME / JIR_DB_PATH=/data/jir_v2.db
+  │     JIR_VEC_PATH=/data/knowledge_vectors.npz           [缓存]
+  ├─ COPY requirements.txt .                               [缓存]
+  ├─ RUN pip install torch+cpu && pip install -r requirements.txt
+  │                                                          [缓存，耗时层]
+  ├─ RUN SentenceTransformer('BAAI/bge-small-zh-v1.5')     [缓存，模型层]
+  ├─ COPY api.py auth.py jir_db.py jir_embed.py ...        [代码改了才重建]
+  ├─ COPY jir_v2.db knowledge_vectors.npz /app/seed/       [种子层]
+  └─ COPY docker-entrypoint.sh /app/ && chmod +x           [入口层]
+  ▼
+  生成镜像（如 jir-site-v2-api）
+
+═══════════════════════════════════════════════════════════════════════════════
+ 阶段 3：创建并启动容器 jir-api
+═══════════════════════════════════════════════════════════════════════════════
+
+  挂载：
+    容器内 /data  ←  named volume（例如 jir_data）或 bind ./data
+  端口：
+    宿主机 8000  →  容器 8000
+  环境变量：
+    DEEPSEEK_API_KEY=...（来自 .env）
+    JIR_DB_PATH=/data/jir_v2.db
+    JIR_VEC_PATH=/data/knowledge_vectors.npz
+
+  执行 ENTRYPOINT /app/docker-entrypoint.sh
+    │
+    ├─ mkdir -p /data
+    │
+    ├─ 首次（卷为空）：
+    │    cp /app/seed/jir_v2.db            → /data/jir_v2.db
+    │    cp /app/seed/knowledge_vectors.npz → /data/knowledge_vectors.npz
+    │
+    ├─ 非首次（卷里已有）：
+    │    [ -f /data/jir_v2.db ] 成立 → 不覆盖，保留已有数据
+    │
+    └─ exec uvicorn api:app --host 0.0.0.0 --port 8000
+          │
+          ▼
+       api.py 启动
+         jir_db.DB_PATH   = /data/jir_v2.db
+         jir_embed.VEC_PATH = /data/knowledge_vectors.npz
+         /knowledge/*、/tickets、/agent/* 读到的是 /data 下的文件
+
+═══════════════════════════════════════════════════════════════════════════════
+ 阶段 4：healthcheck → 服务可用
+═══════════════════════════════════════════════════════════════════════════════
+
+  compose / Dockerfile 里 healthcheck（如 curl http://localhost:8000/health）
+    └─ 返回 200 → 容器状态 healthy
+  浏览器 http://localhost:8000/docs
+    └─ 可登录、可查 /knowledge/SV0410、可查 /tickets
+
+═══════════════════════════════════════════════════════════════════════════════
+ 阶段 5：数据落在哪
+═══════════════════════════════════════════════════════════════════════════════
+
+  容器内路径（关键）：
+    /data/jir_v2.db              ← 运行时读写这个
+    /data/knowledge_vectors.npz
+    /app/seed/jir_v2.db          ← 只读种子备份，首次复制源
+    /app/seed/knowledge_vectors.npz
+
+  宿主机路径（取决于 compose 的 volumes）：
+    ┌─ 若 named volume：jir_data:/data
+    │    docker volume ls / docker volume inspect jir_data
+    │    Docker Desktop → Volumes 页面可见
+    │    实际文件在 Docker Desktop 的 WSL2 虚拟磁盘里
+    │    （\\wsl$\docker-desktop-data\... 不推荐直接手改）
+    │    普通资源管理器里没有项目目录下的“对应文件”
+    │
+    └─ 若 bind mount：./data:/data
+         项目目录 E:\...\Jir-Site-v2\data\jir_v2.db
+         资源管理器直接可见、可复制备份
+
+  docker compose down（不带 -v）
+    → 容器删、网络删，卷保留
+  docker compose up -d
+    → entrypoint 发现 /data/jir_v2.db 已存在，不再从 /app/seed 复制
+    → 之前建的工单、改的数据仍在
