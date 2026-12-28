@@ -58,8 +58,8 @@ curl http://localhost:8000/health
 
 ```bash
 pip install -r requirements.txt
-python build_db.py          # 建库 + 种子数据（30 知识 / 100 工单）
-python -c "import jir_embed"  # 首次会下载 bge-small-zh 权重并生成向量库
+python import_seed.py --stage full   # 一条龙：建库（9 表）+ 导入 30 知识/5 用户/100 工单
+python -c "import jir_embed; jir_embed.build_vectors()"   # 生成向量库（首次下载 bge 权重）
 uvicorn api:app --port 8000
 ```
 

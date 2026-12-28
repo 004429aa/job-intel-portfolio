@@ -26,8 +26,13 @@ RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTr
 COPY api.py auth.py jir_db.py jir_embed.py ./
 COPY schema.sql build_db.py import_seed.py seed_data.py seed_tickets.py ./
 
-# 种子数据放 /app/seed（不直接放运行位），由 entrypoint 首次启动拷到 /data 卷
-COPY jir_v2.db knowledge_vectors.npz /app/seed/
+# 种子在构建期从源头现做（U8 起仓库不带二进制库文件，新鲜克隆即可复现）：
+# import_seed 一条龙（库缺表会自动调 build_db 建表）→ 30 知识向量化落 /app/seed；
+# entrypoint 首次启动再把 /app/seed 拷到 /data 卷，只增不覆盖
+RUN mkdir -p /app/seed \
+ && python import_seed.py --stage full \
+ && JIR_DB_PATH=/app/jir_v2.db python -c "import jir_embed, pathlib; n = jir_embed.build_vectors(pathlib.Path('/app/seed/knowledge_vectors.npz')); print('vectors:', n)" \
+ && cp jir_v2.db /app/seed/
 COPY docker-entrypoint.sh /app/
 RUN chmod +x /app/docker-entrypoint.sh
 

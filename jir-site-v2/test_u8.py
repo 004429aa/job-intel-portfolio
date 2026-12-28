@@ -60,3 +60,12 @@ def test_demo_accounts_are_fake_data():
     for code_file in ("api.py", "auth.py", "jir_db.py"):
         assert "Wl@2026" not in (HERE / code_file).read_text(encoding="utf-8"), \
             f"{code_file} 不允许硬编码演示口令"
+
+
+def test_dockerfile_builds_seed_from_source():
+    """仓库不带二进制库文件（根仓库 *.db/*.npz 被排除），Dockerfile 必须在构建期现做种子，
+    否则新鲜克隆 docker build 会在 COPY 缺源处直接失败（U8 验收挖出的复现断点）。"""
+    text = (HERE / "Dockerfile").read_text(encoding="utf-8")
+    assert "COPY jir_v2.db" not in text, "不允许 COPY 二进制库文件进镜像（仓库里没有）"
+    assert "import_seed.py --stage full" in text
+    assert "build_vectors" in text
