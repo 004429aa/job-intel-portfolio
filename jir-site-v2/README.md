@@ -5,7 +5,7 @@
 **自动化测试基线与可复现的评测体系**。
 
 - 技术栈：Python 3.12 / FastAPI / SQLite / sentence-transformers（bge-small-zh）/ Docker Compose
-- 测试：68 个 pytest 用例，`pytest -q` 一条命令全过
+- 测试：74 个 pytest 用例，`pytest -q` 一条命令全过
 - 评测：开发集 33 题 + 保留集 15 题，指标实跑得出（见下）
 - 演示：`docker compose up -d` 一条命令启动，容器内自带模型权重与种子数据，离线可跑
 
@@ -67,14 +67,13 @@ uvicorn api:app --port 8000
 
 | 账号 | 角色 | 口令 |
 |---|---|---|
-| admin_wang | 设备管理员 | Wl@2026wang |
-| mgr_chen | 维修主管 | Wl@2026chen |
+| mgr_chen / mgr_zhao | 设备科管理员 | Adm@2026chen / Adm@2026zhao |
 | eng_zhang / eng_li / eng_wang | 维修工程师 | Wl@2026zhang / li / wang |
 
 ## 测试
 
 ```bash
-pytest -q                   # 68 passed
+pytest -q                   # 74 passed
 ```
 
 覆盖：库约束与幂等、权限矩阵（401/403/停用/防枚举）、接口失败回滚、Agent 参数校验与
@@ -94,7 +93,7 @@ pytest -q                   # 68 passed
 | 拒答·检索层 | 1/6 | 相似度阈值拦不住近码库外题（底噪 0.55-0.80） |
 | 拒答·最终行为 | **6/6** | 生成层兜底：明确说资料没有，零编造 |
 | 场景（权限/参数/重复/失败） | 6/6 | 状态码 + 工单数相对口径 |
-| 回答正确率 / 引用支持率 / 前提纠错 | 27/27、21/21、6/6 | 人工判分，依据 answer_ref |
+| 回答正确率 / 引用支持率 / 前提纠错 | 27/27、21/21、6/6 | 人工判分：27/27 覆盖 qa 类全部 27 题（21 应答 + 6 拒答，正确拒答计入）；21/21 为应答题引用支持；6/6 为错误前提题前提纠错 |
 
 关键结论：**检索层拒答在近码场景失效，生成层兜底有效**——阈值上调到 0.85 实测误拒 20/21，
 不存在两全的检索层阈值；改进首选报警码字面校验。保留集 15 题带 `--confirm-holdout` 门禁，
@@ -105,7 +104,7 @@ pytest -q                   # 68 passed
 ```
 api.py / auth.py / jir_db.py / jir_embed.py    # 服务端四件
 schema.sql / build_db.py / import_seed.py / seed_data.py / seed_tickets.py   # 库与种子
-test_u1~u7.py / pytest.ini                     # 测试基线
+test_u1~u8.py / pytest.ini                     # 测试基线
 eval/                                          # 评测集 + 评测器 + 报告
 Dockerfile / docker-compose.yml / docker-entrypoint.sh / requirements.txt / .env.example
 docs/方案一页纸.md                              # 项目一页纸
