@@ -18,10 +18,18 @@ def test_readme_has_reproduction_info():
 
 
 def test_docs_deliverables_exist():
-    """U8 两份文档 + 5 份手绘图（验收材料收录）。"""
+    """仓库门面三件：方案一页纸 + 两份技术设计文档。"""
     assert (HERE / "docs" / "方案一页纸.md").exists()
-    diagrams = list((HERE / "docs" / "手绘图").glob("*.txt"))
-    assert len(diagrams) == 5
+    assert (HERE / "表结构设计.md").exists()
+    assert (HERE / "完整数据流程图.md").exists()
+
+
+def test_learning_materials_blocked_from_repo():
+    """学习过程材料（照敲/任务单/讲稿/手绘图等）只在本地留底，不进仓库；
+    .gitignore 必须守住，防止以后误传把作品集门面弄花。"""
+    gi = (HERE / ".gitignore").read_text(encoding="utf-8")
+    for pat in ("U*任务单.md", "讲稿.md", "照敲/", "docs/手绘图/", "来源核对记录.md"):
+        assert pat in gi, f".gitignore 缺学习材料排除: {pat}"
 
 
 def test_no_real_key_in_repo_files():
@@ -55,7 +63,7 @@ def test_env_blocked_both_layers():
 
 
 def test_demo_accounts_are_fake_data():
-    """演示口令只允许出现在种子脚本/任务单/README（模拟数据声明语境），不允许出现在服务端逻辑。"""
+    """演示口令只允许出现在种子脚本/README（模拟数据声明语境），不允许出现在服务端逻辑。"""
     assert "Wl@2026" in (HERE / "seed_data.py").read_text(encoding="utf-8")
     for code_file in ("api.py", "auth.py", "jir_db.py"):
         assert "Wl@2026" not in (HERE / code_file).read_text(encoding="utf-8"), \

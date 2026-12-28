@@ -6,7 +6,14 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# 照敲已收录：学习重走的证据，U8 起进仓库
+# 学习过程材料：本地留底，不进仓库（作品集只放门面）
+U*任务单.md
+讲稿.md
+阶段总账*.md
+来源核对记录.md
+照敲/
+docs/手绘图/
+*动画*.html
 
 # 向量缓存由 build_db 流程生成（模型输出，不进版本库）
 knowledge_vectors.npz
